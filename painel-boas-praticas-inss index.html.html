@@ -1,0 +1,817 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Painel de Boas Práticas · INSS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --gov-900:#0B2A5B;
+    --gov-700:#1451B4;
+    --gov-500:#2E6FE0;
+    --gov-100:#E4ECFB;
+    --paper:#F2F4F7;
+    --paper-raised:#FFFFFF;
+    --ink:#16202B;
+    --ink-soft:#4B5A6B;
+    --line:#D7DCE3;
+    --line-strong:#B7C1CE;
+    --seal:#A8791E;
+    --seal-ink:#5C4210;
+    --seal-bg:#FBF1DD;
+    --ok:#1E7F4F;
+    --ok-bg:#E4F3EA;
+    --radius-s:3px;
+    --radius-m:6px;
+    --maxw:1180px;
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important;}
+  }
+
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'IBM Plex Sans', system-ui, sans-serif;
+    font-size:16px;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  h1,h2,h3,h4{
+    font-family:'Source Serif 4', Georgia, serif;
+    font-weight:600;
+    color:var(--gov-900);
+    margin:0;
+    letter-spacing:-0.01em;
+  }
+
+  a{color:var(--gov-700);}
+  a:focus-visible, button:focus-visible, .tab:focus-visible, input:focus-visible, textarea:focus-visible{
+    outline:2.5px solid var(--seal);
+    outline-offset:2px;
+  }
+
+  .eyebrow{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.72rem;
+    letter-spacing:0.12em;
+    text-transform:uppercase;
+    color:var(--gov-700);
+    display:flex;
+    align-items:center;
+    gap:0.55em;
+    margin-bottom:0.9rem;
+  }
+  .eyebrow::before{
+    content:"";
+    width:22px;
+    height:1px;
+    background:var(--seal);
+    display:inline-block;
+  }
+
+  .wrap{
+    max-width:var(--maxw);
+    margin:0 auto;
+    padding:0 32px;
+  }
+
+  /* ---------- HEADER / NAV ---------- */
+  .topband{
+    background:var(--gov-900);
+    color:#DCE6FA;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.72rem;
+    letter-spacing:0.04em;
+  }
+  .topband .wrap{
+    display:flex; justify-content:space-between; align-items:center;
+    padding:7px 32px;
+  }
+  .topband span{opacity:0.85;}
+
+  header.masthead{
+    position:sticky; top:0; z-index:50;
+    background:rgba(242,244,247,0.92);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  .masthead .wrap{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:16px 32px;
+    gap:24px;
+  }
+  .brand{
+    display:flex; align-items:center; gap:12px;
+    text-decoration:none;
+  }
+  .brand-mark{
+    width:38px;height:38px;border-radius:50%;
+    border:1.5px solid var(--gov-700);
+    display:flex;align-items:center;justify-content:center;
+    font-family:'IBM Plex Mono',monospace;
+    font-weight:600; font-size:0.68rem; color:var(--gov-700);
+    flex-shrink:0;
+  }
+  .brand-text{line-height:1.15;}
+  .brand-text .name{font-family:'Source Serif 4',serif; font-weight:600; color:var(--gov-900); font-size:1.02rem;}
+  .brand-text .sub{font-family:'IBM Plex Mono',monospace; font-size:0.66rem; letter-spacing:0.06em; color:var(--ink-soft); text-transform:uppercase;}
+
+  nav.mainnav{display:flex; gap:26px;}
+  nav.mainnav a{
+    text-decoration:none; color:var(--ink-soft);
+    font-size:0.86rem; font-weight:500;
+    padding:6px 2px; border-bottom:2px solid transparent;
+    transition:color .15s, border-color .15s;
+    white-space:nowrap;
+  }
+  nav.mainnav a:hover{color:var(--gov-900); border-color:var(--seal);}
+  .nav-toggle{display:none;}
+
+  @media (max-width: 860px){
+    nav.mainnav{
+      position:fixed; inset:64px 0 0 0; background:var(--paper);
+      flex-direction:column; padding:24px 32px; gap:4px;
+      transform:translateY(-8px); opacity:0; pointer-events:none;
+      transition:opacity .18s, transform .18s;
+      border-top:1px solid var(--line);
+    }
+    nav.mainnav.open{transform:translateY(0); opacity:1; pointer-events:auto;}
+    nav.mainnav a{padding:12px 0; border-bottom:1px solid var(--line); font-size:1rem;}
+    .nav-toggle{
+      display:flex; align-items:center; justify-content:center;
+      width:38px;height:38px; border:1px solid var(--line-strong);
+      background:var(--paper-raised); border-radius:var(--radius-s);
+      cursor:pointer;
+    }
+    .nav-toggle svg{width:18px;height:18px;}
+  }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;
+    border-bottom:1px solid var(--line);
+    overflow:hidden;
+    background:
+      radial-gradient(700px 420px at 84% -8%, var(--gov-100), transparent 60%),
+      var(--paper);
+  }
+  .hero .wrap{
+    padding:76px 32px 64px;
+    display:grid; grid-template-columns:1.15fr 0.85fr; gap:56px; align-items:center;
+  }
+  @media (max-width:900px){ .hero .wrap{grid-template-columns:1fr; padding-top:52px;} }
+
+  .hero h1{
+    font-size:clamp(2.05rem, 4vw, 3.05rem);
+    line-height:1.08;
+    max-width:14ch;
+  }
+  .hero .lede{
+    margin-top:20px; max-width:46ch;
+    color:var(--ink-soft); font-size:1.05rem;
+  }
+  .hero-cta{display:flex; gap:14px; margin-top:32px; flex-wrap:wrap;}
+
+  .btn{
+    font-family:'IBM Plex Sans',sans-serif;
+    font-weight:600; font-size:0.9rem;
+    padding:12px 22px; border-radius:var(--radius-s);
+    text-decoration:none; cursor:pointer; border:1.5px solid transparent;
+    display:inline-flex; align-items:center; gap:8px;
+    transition:transform .12s, box-shadow .12s, background .15s;
+  }
+  .btn:active{transform:translateY(1px);}
+  .btn-primary{background:var(--gov-700); color:#fff;}
+  .btn-primary:hover{background:var(--gov-900);}
+  .btn-ghost{background:transparent; color:var(--gov-900); border-color:var(--line-strong);}
+  .btn-ghost:hover{border-color:var(--gov-700); color:var(--gov-700);}
+
+  /* Seal / carimbo signature */
+  .seal-wrap{display:flex; align-items:center; justify-content:center;}
+  .seal{
+    width:min(300px, 78vw); height:min(300px, 78vw);
+    position:relative;
+  }
+  .seal svg{width:100%; height:100%; display:block;}
+  .seal .ring-text{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:10.6px; letter-spacing:2.6px; fill:var(--gov-700);
+  }
+  .seal .core{fill:var(--paper-raised); stroke:var(--gov-700); stroke-width:1.4;}
+  .seal .core-ring{fill:none; stroke:var(--seal); stroke-width:1.3; stroke-dasharray:2 4;}
+  .seal .stamp-spin{animation:spin 40s linear infinite; transform-origin:150px 150px;}
+  @keyframes spin{to{transform:rotate(360deg);}}
+  .seal .glyph{font-family:'Source Serif 4',serif; fill:var(--gov-900); font-weight:600;}
+
+  /* ---------- SECTION SHELLS ---------- */
+  section{padding:88px 0; border-bottom:1px solid var(--line);}
+  section:last-of-type{border-bottom:none;}
+  .section-head{max-width:640px; margin-bottom:44px;}
+  .section-head h2{font-size:clamp(1.55rem, 2.6vw, 2.1rem); line-height:1.15;}
+  .section-head p{color:var(--ink-soft); margin-top:14px; font-size:1rem;}
+  .alt{background:var(--paper-raised);}
+
+  /* ---------- OBJETIVOS ---------- */
+  .obj-grid{
+    display:grid; grid-template-columns:1fr 1.4fr; gap:48px;
+  }
+  @media (max-width:860px){ .obj-grid{grid-template-columns:1fr;} }
+
+  .obj-card{
+    background:var(--gov-900); color:#E7EEFB;
+    border-radius:var(--radius-m); padding:32px;
+    position:relative;
+  }
+  .obj-card .eyebrow{color:#9FB7EA;}
+  .obj-card .eyebrow::before{background:#9FB7EA;}
+  .obj-card h3{color:#fff; font-size:1.25rem; line-height:1.35; margin-bottom:0;}
+
+  .spec-list{list-style:none; margin:0; padding:0; display:grid; gap:0;}
+  .spec-list li{
+    display:flex; gap:16px; padding:15px 0;
+    border-bottom:1px solid var(--line);
+    align-items:baseline;
+  }
+  .spec-list li:first-child{padding-top:0;}
+  .spec-list .idx{
+    font-family:'IBM Plex Mono',monospace; font-size:0.78rem; color:var(--seal);
+    flex-shrink:0; width:2.2ch;
+  }
+  .spec-list .txt{font-size:0.98rem;}
+
+  /* ---------- ESTRUTURA / TABS ---------- */
+  .tabs{display:flex; gap:8px; margin-bottom:32px; flex-wrap:wrap; border-bottom:1px solid var(--line);}
+  .tab{
+    font-family:'IBM Plex Sans',sans-serif;
+    background:none; border:none; cursor:pointer;
+    padding:12px 4px; margin-right:22px;
+    font-size:0.95rem; font-weight:600; color:var(--ink-soft);
+    border-bottom:2.5px solid transparent;
+    position:relative; top:1px;
+  }
+  .tab[aria-selected="true"]{color:var(--gov-900); border-color:var(--seal);}
+
+  .panel{display:none; animation:fade .25s ease;}
+  .panel.active{display:block;}
+  @keyframes fade{from{opacity:0; transform:translateY(4px);} to{opacity:1; transform:translateY(0);}}
+
+  .panel-top{
+    display:flex; justify-content:space-between; align-items:flex-start; gap:24px;
+    margin-bottom:24px; flex-wrap:wrap;
+  }
+  .panel-top p{color:var(--ink-soft); max-width:56ch; margin:0;}
+  .panel-tag{
+    font-family:'IBM Plex Mono',monospace; font-size:0.72rem; letter-spacing:0.06em;
+    background:var(--gov-100); color:var(--gov-700);
+    padding:5px 10px; border-radius:20px; white-space:nowrap;
+  }
+
+  .subgrid{display:grid; grid-template-columns:repeat(auto-fill, minmax(210px,1fr)); gap:12px;}
+  .subitem{
+    background:var(--paper-raised); border:1px solid var(--line); border-radius:var(--radius-s);
+    padding:16px 18px; font-size:0.92rem; font-weight:500;
+    display:flex; align-items:center; gap:10px;
+  }
+  .subitem::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--seal); flex-shrink:0;}
+  .alt .subitem{background:var(--paper);}
+
+  /* ---------- FILTROS ---------- */
+  .filter-demo{
+    background:var(--paper-raised); border:1px solid var(--line); border-radius:var(--radius-m);
+    padding:26px; display:grid; gap:20px; grid-template-columns:1fr 1fr; 
+  }
+  @media (max-width:700px){.filter-demo{grid-template-columns:1fr;}}
+  .filter-field label{
+    display:block; font-family:'IBM Plex Mono',monospace; font-size:0.7rem;
+    letter-spacing:0.06em; text-transform:uppercase; color:var(--ink-soft); margin-bottom:8px;
+  }
+  .filter-field select{
+    width:100%; padding:11px 12px; border:1px solid var(--line-strong); border-radius:var(--radius-s);
+    background:var(--paper); font-family:'IBM Plex Sans',sans-serif; font-size:0.92rem; color:var(--ink);
+  }
+
+  /* ---------- FORMULÁRIO ---------- */
+  .form-shell{
+    background:var(--paper-raised); border:1px solid var(--line); border-radius:var(--radius-m);
+    overflow:hidden;
+  }
+  .form-group{padding:28px 32px; border-bottom:1px solid var(--line);}
+  .form-group:last-child{border-bottom:none;}
+  .fg-head{display:flex; align-items:baseline; gap:12px; margin-bottom:18px;}
+  .fg-letter{
+    font-family:'IBM Plex Mono',monospace; font-weight:600; color:var(--seal);
+    background:var(--seal-bg); width:26px; height:26px; border-radius:50%;
+    display:flex; align-items:center; justify-content:center; font-size:0.8rem; flex-shrink:0;
+  }
+  .fg-head h4{font-size:1.02rem; font-weight:600;}
+  .field-row{display:grid; grid-template-columns:repeat(auto-fit, minmax(220px,1fr)); gap:16px;}
+  .field label{
+    display:block; font-size:0.82rem; color:var(--ink-soft); margin-bottom:6px; font-weight:500;
+  }
+  .field input, .field textarea{
+    width:100%; padding:10px 12px; border:1px solid var(--line-strong); border-radius:var(--radius-s);
+    font-family:'IBM Plex Sans',sans-serif; font-size:0.92rem; color:var(--ink); background:var(--paper);
+  }
+  .field.full{grid-column:1/-1;}
+  .optional-tag{
+    font-family:'IBM Plex Mono',monospace; font-size:0.62rem; color:var(--ink-soft);
+    background:var(--paper); border:1px solid var(--line); padding:1px 7px; border-radius:10px; margin-left:6px;
+  }
+  .form-footnote{
+    padding:20px 32px; font-size:0.84rem; color:var(--ink-soft); background:var(--paper);
+    display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap; align-items:center;
+  }
+
+  /* ---------- FLUXO (timeline real) ---------- */
+  .flow{display:grid; gap:0; position:relative;}
+  .flow-step{
+    display:grid; grid-template-columns:64px 1fr; gap:24px;
+    padding:28px 0; border-bottom:1px dashed var(--line-strong);
+    position:relative;
+  }
+  .flow-step:last-child{border-bottom:none;}
+  .flow-num{
+    font-family:'IBM Plex Mono',monospace; font-weight:600; font-size:1.05rem; color:var(--gov-700);
+    display:flex; align-items:flex-start; justify-content:center; padding-top:2px;
+  }
+  .flow-num span{
+    width:44px; height:44px; border-radius:50%; border:1.5px solid var(--gov-700);
+    display:flex; align-items:center; justify-content:center; background:var(--paper-raised);
+  }
+  .flow-body h4{font-size:1.08rem; margin-bottom:8px;}
+  .flow-body p{margin:0 0 10px; color:var(--ink-soft); font-size:0.94rem;}
+  .flow-body ul{margin:8px 0 0; padding-left:20px; color:var(--ink-soft); font-size:0.92rem;}
+  .outcome-tags{display:flex; gap:10px; flex-wrap:wrap; margin-top:12px;}
+  .outcome-tag{
+    font-size:0.78rem; font-weight:600; padding:5px 12px; border-radius:20px;
+    background:var(--ok-bg); color:var(--ok);
+  }
+  .outcome-tag.warn{background:var(--seal-bg); color:var(--seal-ink);}
+
+  /* ---------- CRITÉRIOS / SELOS ---------- */
+  .crit-grid{display:grid; grid-template-columns:repeat(auto-fill, minmax(240px,1fr)); gap:14px;}
+  .crit-card{
+    background:var(--paper-raised); border:1px solid var(--line); border-radius:var(--radius-m);
+    padding:22px 20px; display:flex; gap:14px; align-items:flex-start;
+  }
+  .crit-seal{
+    width:40px; height:40px; border-radius:50%; flex-shrink:0;
+    border:1.5px dashed var(--seal); display:flex; align-items:center; justify-content:center;
+    font-family:'IBM Plex Mono',monospace; color:var(--seal-ink); font-weight:600; font-size:0.72rem;
+    background:var(--seal-bg);
+  }
+  .crit-card h4{font-size:0.98rem; margin-bottom:4px;}
+  .crit-card p{margin:0; font-size:0.86rem; color:var(--ink-soft);}
+
+  /* ---------- AVALIAÇÃO / INDICADORES ---------- */
+  .kpi-row{display:grid; grid-template-columns:repeat(auto-fit, minmax(190px,1fr)); gap:1px; background:var(--line); border:1px solid var(--line); border-radius:var(--radius-m); overflow:hidden; margin-bottom:36px;}
+  .kpi{background:var(--paper-raised); padding:26px 22px;}
+  .kpi .label{font-family:'IBM Plex Mono',monospace; font-size:0.7rem; letter-spacing:0.05em; text-transform:uppercase; color:var(--ink-soft); margin-bottom:10px;}
+  .kpi .desc{font-size:0.88rem; color:var(--ink-soft); line-height:1.5;}
+  .kpi .desc strong{color:var(--gov-900); font-family:'Source Serif 4',serif; font-size:1.1rem; display:block; margin-bottom:4px;}
+
+  /* ---------- CONCLUSÃO ---------- */
+  .conclusion{
+    background:var(--gov-900); color:#DCE6FA;
+  }
+  .conclusion .wrap{padding:88px 32px;}
+  .conclusion h2{color:#fff; max-width:20ch; font-size:clamp(1.6rem,3vw,2.3rem); line-height:1.2;}
+  .conclusion p{color:#B9CBEE; max-width:62ch; margin-top:20px; font-size:1.02rem;}
+  .conclusion .btn-primary{background:var(--seal); margin-top:28px;}
+  .conclusion .btn-primary:hover{background:#8E6516;}
+
+  footer{
+    background:var(--gov-900); border-top:1px solid #23407A; color:#8FA3CB;
+    font-size:0.82rem;
+  }
+  footer .wrap{padding:26px 32px; display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap;}
+  footer a{color:#B9CBEE;}
+
+  .skip-link{
+    position:absolute; left:-999px; top:0; background:var(--gov-900); color:#fff;
+    padding:10px 16px; z-index:100; border-radius:0 0 6px 0;
+  }
+  .skip-link:focus{left:0;}
+</style>
+</head>
+<body>
+
+<a href="#conteudo" class="skip-link">Pular para o conteúdo</a>
+
+<div class="topband">
+  <div class="wrap">
+    <span>gov.br · Instituto Nacional do Seguro Social</span>
+    <span>Universidade Corporativa INSS · Ambiente Moodle</span>
+  </div>
+</div>
+
+<header class="masthead">
+  <div class="wrap">
+    <a href="#topo" class="brand">
+      <span class="brand-mark">BP</span>
+      <span class="brand-text">
+        <span class="name">Painel de Boas Práticas</span><br>
+        <span class="sub">INSS · Gestão do Conhecimento</span>
+      </span>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-label="Abrir menu" aria-expanded="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+    <nav class="mainnav" id="mainnav">
+      <a href="#objetivos">Objetivos</a>
+      <a href="#estrutura">Estrutura</a>
+      <a href="#registro">Registrar prática</a>
+      <a href="#fluxo">Fluxo de análise</a>
+      <a href="#destaques">Critérios de destaque</a>
+      <a href="#avaliacao">Avaliação</a>
+    </nav>
+  </div>
+</header>
+
+<main id="conteudo">
+
+  <!-- HERO -->
+  <div class="hero" id="topo">
+    <div class="wrap">
+      <div>
+        <p class="eyebrow">Política de Valorização e Reconhecimento</p>
+        <h1>Um repositório vivo das soluções que os servidores já constroem todos os dias.</h1>
+        <p class="lede">Espaço digital único, hospedado na Universidade Corporativa (Moodle), para registrar, validar e disseminar boas práticas de gestão de equipes, área meio e área fim em todas as unidades do INSS.</p>
+        <div class="hero-cta">
+          <a href="#registro" class="btn btn-primary">Registrar uma boa prática</a>
+          <a href="#estrutura" class="btn btn-ghost">Consultar o repositório</a>
+        </div>
+      </div>
+      <div class="seal-wrap" aria-hidden="true">
+        <div class="seal">
+          <svg viewBox="0 0 300 300">
+            <g class="stamp-spin">
+              <circle class="core" cx="150" cy="150" r="128"/>
+              <circle class="core-ring" cx="150" cy="150" r="112"/>
+              <defs>
+                <path id="circlePath" d="M 150,150 m -96,0 a 96,96 0 1,1 192,0 a 96,96 0 1,1 -192,0"/>
+              </defs>
+              <text class="ring-text">
+                <textPath href="#circlePath" startOffset="0%">
+                  REGISTRAR · VALIDAR · REPLICAR · RECONHECER ·&#160;
+                </textPath>
+              </text>
+            </g>
+            <text x="150" y="140" text-anchor="middle" class="glyph" font-size="20">Boa</text>
+            <text x="150" y="168" text-anchor="middle" class="glyph" font-size="20">Prática</text>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- OBJETIVOS -->
+  <section id="objetivos">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Propósito do programa</p>
+        <h2>Reconhecer, conectar e valorizar quem resolve problemas na ponta.</h2>
+        <p>O Painel materializa princípios da Política de Valorização e Reconhecimento do INSS: trabalho em equipe, autonomia técnica, segurança psicológica, apreciação do bom desempenho e integração entre instâncias institucionais.</p>
+      </div>
+      <div class="obj-grid">
+        <div class="obj-card">
+          <p class="eyebrow">Objetivo geral</p>
+          <h3>Consolidar um painel colaborativo que reconheça iniciativas inovadoras, conecte pessoas e fortaleça a gestão do conhecimento — estimulando protagonismo e autonomia na construção de um repositório institucional de saberes e soluções.</h3>
+        </div>
+        <ul class="spec-list">
+          <li><span class="idx">01</span><span class="txt">Reconhecer as boas práticas</span></li>
+          <li><span class="idx">02</span><span class="txt">Estimular a inovação</span></li>
+          <li><span class="idx">03</span><span class="txt">Promover a gestão do conhecimento</span></li>
+          <li><span class="idx">04</span><span class="txt">Conectar pessoas e ideias de diferentes unidades e regiões</span></li>
+          <li><span class="idx">05</span><span class="txt">Estimular o protagonismo dos servidores na construção de soluções</span></li>
+          <li><span class="idx">06</span><span class="txt">Proporcionar ampla participação e colaboração</span></li>
+          <li><span class="idx">07</span><span class="txt">Fomentar a autonomia dos servidores</span></li>
+          <li><span class="idx">08</span><span class="txt">Constituir um repositório de saberes e soluções</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ESTRUTURA -->
+  <section id="estrutura" class="alt">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Escopo e organização</p>
+        <h2>Três áreas, navegação intuitiva.</h2>
+        <p>Qualquer servidor ou empregado público do INSS pode registrar uma prática — individualmente ou em equipe — em uma das três grandes áreas do painel. As postagens são validadas por um moderador, com pontos focais em cada diretoria.</p>
+      </div>
+
+      <div class="tabs" role="tablist" aria-label="Áreas do painel">
+        <button class="tab" role="tab" aria-selected="true" aria-controls="panel-gestao" id="tab-gestao">Gestão de Equipes</button>
+        <button class="tab" role="tab" aria-selected="false" aria-controls="panel-meio" id="tab-meio">Área Meio</button>
+        <button class="tab" role="tab" aria-selected="false" aria-controls="panel-fim" id="tab-fim">Área Fim</button>
+      </div>
+
+      <div class="panel active" id="panel-gestao" role="tabpanel" aria-labelledby="tab-gestao">
+        <div class="panel-top">
+          <p>Liderança, gestão de pessoas, fortalecimento de equipes, desenvolvimento de competências, gestão do clima, integração e comunicação interna — soluções aplicáveis à atuação de gestores em qualquer área do INSS.</p>
+          <span class="panel-tag">Transversal a todas as unidades</span>
+        </div>
+        <div class="subgrid">
+          <div class="subitem">Liderança e gestão de pessoas</div>
+          <div class="subitem">Fortalecimento de equipes</div>
+          <div class="subitem">Desenvolvimento de competências</div>
+          <div class="subitem">Gestão do clima organizacional</div>
+          <div class="subitem">Integração de novos servidores</div>
+          <div class="subitem">Comunicação interna</div>
+        </div>
+      </div>
+
+      <div class="panel" id="panel-meio" role="tabpanel" aria-labelledby="tab-meio">
+        <div class="panel-top">
+          <p>Soluções que otimizam processos internos, aumentam a eficiência administrativa, aprimoram controles e fortalecem a atuação das áreas estratégicas e de suporte institucional.</p>
+          <span class="panel-tag">7 subáreas</span>
+        </div>
+        <div class="subgrid">
+          <div class="subitem">Gestão de Pessoas</div>
+          <div class="subitem">Orçamento, Finanças e Logística</div>
+          <div class="subitem">Auditoria</div>
+          <div class="subitem">Corregedoria</div>
+          <div class="subitem">Tecnologia da Informação</div>
+          <div class="subitem">Comunicação</div>
+          <div class="subitem">Governança</div>
+        </div>
+      </div>
+
+      <div class="panel" id="panel-fim" role="tabpanel" aria-labelledby="tab-fim">
+        <div class="panel-top">
+          <p>Práticas relacionadas às entregas finalísticas do INSS: reabilitação profissional, serviço social, análise de benefícios, atendimento, concessão e manutenção de processos, e melhoria da experiência do cidadão.</p>
+          <span class="panel-tag">2 subáreas</span>
+        </div>
+        <div class="subgrid">
+          <div class="subitem">Benefícios</div>
+          <div class="subitem">Relacionamento com o Cidadão</div>
+        </div>
+      </div>
+
+      <div style="margin-top:44px;">
+        <p class="eyebrow">Filtros de navegação</p>
+        <div class="filter-demo">
+          <div class="filter-field">
+            <label for="f1">Abrangência</label>
+            <select id="f1">
+              <option>Todas as abrangências</option>
+              <option>Superintendência de Referência</option>
+              <option>Administração Central</option>
+            </select>
+          </div>
+          <div class="filter-field">
+            <label for="f2">Equipe / unidade proponente</label>
+            <select id="f2">
+              <option>Todas as unidades</option>
+              <option>APS — Agência da Previdência Social</option>
+              <option>GEX — Gerência Executiva</option>
+              <option>SR — Superintendência Regional</option>
+              <option>Diretoria / Administração Central</option>
+            </select>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- REGISTRO -->
+  <section id="registro">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Formulário padrão</p>
+        <h2>Registro simples, rastreável e replicável.</h2>
+        <p>Campos obrigatórios que garantem clareza e comparabilidade entre práticas de diferentes unidades. Este formulário é ilustrativo — o registro real ocorre no ambiente da Universidade Corporativa.</p>
+      </div>
+
+      <form class="form-shell" onsubmit="return false;">
+        <div class="form-group">
+          <div class="fg-head"><span class="fg-letter">a</span><h4>Identificação da ação</h4></div>
+          <div class="field-row">
+            <div class="field"><label for="nome-acao">Nome da ação / solução</label><input id="nome-acao" type="text" placeholder="Ex.: Fila única de atendimento por videochamada"></div>
+            <div class="field"><label for="responsavel">Servidor(es) ou equipe responsável</label><input id="responsavel" type="text" placeholder="Nome completo ou nome da equipe"></div>
+            <div class="field full"><label for="lotacao">Lotação completa</label><input id="lotacao" type="text" placeholder="Setor, Serviço, Coordenação, Divisão, Diretoria, APS ou GEX"></div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <div class="fg-head"><span class="fg-letter">b</span><h4>Descrição da ação/solução</h4></div>
+          <div class="field-row">
+            <div class="field full"><label for="contexto">Contexto e problema identificado</label><textarea id="contexto" rows="3" placeholder="Qual dificuldade motivou a solução?"></textarea></div>
+            <div class="field full"><label for="solucao">Descrição objetiva da solução adotada</label><textarea id="solucao" rows="3"></textarea></div>
+            <div class="field full"><label for="estrategia">Estratégias de implementação</label><textarea id="estrategia" rows="3"></textarea></div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <div class="fg-head"><span class="fg-letter">c</span><h4>Impacto observado ou resultados</h4></div>
+          <div class="field-row">
+            <div class="field full"><label for="indicadores">Indicadores quantitativos ou qualitativos</label><input id="indicadores" type="text" placeholder="Ex.: redução de 30% no tempo médio de análise"></div>
+            <div class="field full"><label for="evidencias">Evidências de melhoria, ganhos de eficiência, redução de retrabalho, resultados para o cidadão etc.</label><textarea id="evidencias" rows="2"></textarea></div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <div class="fg-head"><span class="fg-letter">d</span><h4>Registros e evidências <span class="optional-tag">facultativo</span></h4></div>
+          <div class="field-row">
+            <div class="field"><label for="fotos">Fotos</label><input id="fotos" type="file" multiple></div>
+            <div class="field"><label for="links">Links</label><input id="links" type="url" placeholder="https://"></div>
+            <div class="field"><label for="docs">Documentos</label><input id="docs" type="file" multiple></div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <div class="fg-head"><span class="fg-letter">e</span><h4>Contato para dúvidas e trocas</h4></div>
+          <div class="field-row">
+            <div class="field"><label for="contato-nome">Nome da pessoa/equipe</label><input id="contato-nome" type="text"></div>
+            <div class="field"><label for="contato-email">E-mail institucional</label><input id="contato-email" type="email" placeholder="nome@inss.gov.br"></div>
+            <div class="field"><label for="contato-tel">Telefone ou ramal <span class="optional-tag">se aplicável</span></label><input id="contato-tel" type="tel"></div>
+          </div>
+        </div>
+
+        <div class="form-footnote">
+          <span>Após o envio, a prática segue para validação formal do moderador.</span>
+          <button type="submit" class="btn btn-primary">Enviar para análise</button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- FLUXO -->
+  <section id="fluxo" class="alt">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Fluxo operacional</p>
+        <h2>Da submissão à indexação no repositório permanente.</h2>
+        <p>Sequência real de etapas percorrida por cada prática registrada, do envio pelo servidor até a possível classificação como referência para replicação.</p>
+      </div>
+
+      <div class="flow">
+        <div class="flow-step">
+          <div class="flow-num"><span>1</span></div>
+          <div class="flow-body">
+            <h4>Submissão pelo servidor</h4>
+            <p>Acesso ao ambiente da Universidade Corporativa (Moodle), seleção da área correspondente e envio do formulário padrão preenchido.</p>
+            <ul>
+              <li>Nome da ação/solução e identificação da equipe/servidor</li>
+              <li>Lotação completa (APS, GEX, SR, Diretoria, Serviço/Setor etc.)</li>
+              <li>Descrição da solução, impactos observados, anexos e contato</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="flow-step">
+          <div class="flow-num"><span>2</span></div>
+          <div class="flow-body">
+            <h4>Análise inicial do moderador (validação formal)</h4>
+            <p>Verificação de preenchimento, acessibilidade dos anexos, categorização, inteligibilidade do texto, ausência de violações éticas ou normativas, e aderência mínima ao conceito de "boa prática" (problema, solução e evidências).</p>
+            <div class="outcome-tags">
+              <span class="outcome-tag">Encaminhado ao ponto focal da diretoria</span>
+              <span class="outcome-tag warn">Devolvido ao servidor para ajustes</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="flow-step">
+          <div class="flow-num"><span>3</span></div>
+          <div class="flow-body">
+            <h4>Análise técnica pelo ponto focal</h4>
+            <p>Avaliação da consistência técnica: aderência à área e categoria, coerência da descrição do problema, alinhamento a normas e diretrizes institucionais, e contribuição para metas ou prioridades estratégicas.</p>
+            <div class="outcome-tags">
+              <span class="outcome-tag">Validação e autorização de publicação</span>
+              <span class="outcome-tag warn">Devolução ao moderador com orientações de ajuste</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="flow-step">
+          <div class="flow-num"><span>4</span></div>
+          <div class="flow-body">
+            <h4>Classificação, filtros e indexação</h4>
+            <p>Indexação automática por Superintendência, Administração Central, unidade/equipe proponente e palavra-chave. A prática é incorporada ao repositório permanente, pesquisável por tema, diretoria, região ou palavra-chave.</p>
+          </div>
+        </div>
+
+        <div class="flow-step">
+          <div class="flow-num"><span>5</span></div>
+          <div class="flow-body">
+            <h4>Destaques, menções e replicações</h4>
+            <p>O moderador identifica práticas com alto potencial de replicação, que podem receber selo de destaque, integrar coletâneas temáticas, ser apresentadas em seminários ou encaminhadas a Superintendências e Diretorias para implementação ampla.</p>
+          </div>
+        </div>
+
+        <div class="flow-step">
+          <div class="flow-num"><span>6</span></div>
+          <div class="flow-body">
+            <h4>Avaliação contínua</h4>
+            <p>Acompanhamento de indicadores de submissão, aprovação e replicação. Pontos focais podem sugerir atualização ou arquivamento de práticas desatualizadas.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CRITÉRIOS DE DESTAQUE -->
+  <section id="destaques">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Selo de destaque</p>
+        <h2>O que torna uma prática replicável.</h2>
+        <p>Critérios usados pelo moderador para identificar práticas com alto potencial de disseminação entre unidades.</p>
+      </div>
+      <div class="crit-grid">
+        <div class="crit-card"><span class="crit-seal">SIM</span><div><h4>Simplicidade</h4><p>Fácil de entender e explicar.</p></div></div>
+        <div class="crit-card"><span class="crit-seal">R$</span><div><h4>Baixo custo</h4><p>Não exige muitos recursos ou tecnologias complexas.</p></div></div>
+        <div class="crit-card"><span class="crit-seal">EVI</span><div><h4>Resultados comprovados</h4><p>Evidências claras de impacto.</p></div></div>
+        <div class="crit-card"><span class="crit-seal">ADP</span><div><h4>Adaptabilidade</h4><p>Funciona em diferentes contextos e pode ser ajustada.</p></div></div>
+        <div class="crit-card"><span class="crit-seal">ESC</span><div><h4>Escalabilidade</h4><p>Pode ser ampliada para mais pessoas ou unidades.</p></div></div>
+        <div class="crit-card"><span class="crit-seal">DOC</span><div><h4>Documentação</h4><p>Possui passo a passo, materiais e modelos disponíveis.</p></div></div>
+        <div class="crit-card"><span class="crit-seal">ALI</span><div><h4>Alinhamento institucional</h4><p>Coerente com normas, políticas e metas.</p></div></div>
+        <div class="crit-card"><span class="crit-seal">ACE</span><div><h4>Aceitação</h4><p>Bem recebida e valorizada pelos usuários do painel.</p></div></div>
+        <div class="crit-card"><span class="crit-seal">SUS</span><div><h4>Sustentabilidade</h4><p>Possível de manter ao longo do tempo.</p></div></div>
+        <div class="crit-card"><span class="crit-seal">INO</span><div><h4>Inovação prática</h4><p>Traz soluções úteis e aplicáveis, sem complexidade excessiva.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- AVALIAÇÃO -->
+  <section id="avaliacao" class="alt">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Monitoramento do painel</p>
+        <h2>Indicadores acompanhados pelo moderador.</h2>
+      </div>
+      <div class="kpi-row">
+        <div class="kpi"><div class="label">Volume</div><div class="desc"><strong>Nº de submissões</strong>Total de práticas enviadas para análise no período.</div></div>
+        <div class="kpi"><div class="label">Qualidade</div><div class="desc"><strong>Taxa de aprovação</strong>Proporção de práticas validadas em relação às submetidas.</div></div>
+        <div class="kpi"><div class="label">Agilidade</div><div class="desc"><strong>Tempo médio de análise</strong>Do envio pelo servidor até a publicação ou devolução.</div></div>
+        <div class="kpi"><div class="label">Engajamento</div><div class="desc"><strong>Áreas mais ativas</strong>Unidades e diretorias com maior volume de contribuições.</div></div>
+        <div class="kpi"><div class="label">Disseminação</div><div class="desc"><strong>Nº de replicações</strong>Medido por comentários e adoção entre unidades.</div></div>
+      </div>
+      <p style="color:var(--ink-soft); font-size:0.92rem; max-width:64ch;">Com base nesses indicadores, pontos focais podem sugerir atualização ou arquivamento de práticas desatualizadas, mantendo o repositório relevante ao longo do tempo.</p>
+    </div>
+  </section>
+
+  <!-- CONCLUSÃO -->
+  <div class="conclusion">
+    <div class="wrap">
+      <p class="eyebrow" style="color:#9FB7EA;">Por que isso importa</p>
+      <h2>Reconhecimento, cooperação e protagonismo — registrados, e não apenas vividos.</h2>
+      <p>Ao sistematizar, dar visibilidade e viabilizar a replicação de soluções, o Painel de Boas Práticas fortalece a gestão do conhecimento e consolida uma cultura de confiança e aprendizagem contínua, contribuindo diretamente para a melhoria das entregas do INSS à sociedade.</p>
+      <a href="#registro" class="btn btn-primary">Registrar minha prática agora</a>
+    </div>
+  </div>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Painel de Boas Práticas · Universidade Corporativa INSS</span>
+    <span>Documento de referência: diretrizes institucionais do programa · Conteúdo ilustrativo</span>
+  </div>
+</footer>
+
+<script>
+  // Tabs (Estrutura do painel)
+  const tabs = document.querySelectorAll('.tab');
+  const panels = {
+    'tab-gestao': document.getElementById('panel-gestao'),
+    'tab-meio': document.getElementById('panel-meio'),
+    'tab-fim': document.getElementById('panel-fim'),
+  };
+  tabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      tabs.forEach(t => t.setAttribute('aria-selected', 'false'));
+      Object.values(panels).forEach(p => p.classList.remove('active'));
+      tab.setAttribute('aria-selected', 'true');
+      panels[tab.id].classList.add('active');
+    });
+  });
+
+  // Mobile nav toggle
+  const navToggle = document.getElementById('navToggle');
+  const mainnav = document.getElementById('mainnav');
+  navToggle.addEventListener('click', () => {
+    const isOpen = mainnav.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', String(isOpen));
+  });
+  mainnav.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => {
+      mainnav.classList.remove('open');
+      navToggle.setAttribute('aria-expanded', 'false');
+    });
+  });
+</script>
+
+</body>
+</html>
